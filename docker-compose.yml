@@ -1,0 +1,60 @@
+# Start:                  docker compose up --build
+# Start with PostgreSQL:  docker compose --profile postgres up --build
+# 127.0.0.1 in "ports" means only this computer can connect.
+
+services:
+  backend:
+    build: .
+    image: insightdeck
+    command: ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "127.0.0.1:8000:8000"  # keep the API private: do not open this to the network
+    volumes:
+      - backend-data:/app/storage
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+
+  frontend:
+    build: .
+    image: insightdeck
+    command: ["streamlit", "run", "frontend/app.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]
+    environment:
+      API_URL: http://backend:8000
+      APP_URL: ${APP_URL:-http://localhost:8501}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:-}
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Optional. Reachable only from the backend, at the address postgres:5432.
+  postgres:
+    image: postgres:17-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: insightdeck
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-insightdeck}
+      POSTGRES_DB: insightdeck
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U insightdeck"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  backend-data:
+  postgres-data:

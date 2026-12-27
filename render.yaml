@@ -1,0 +1,27 @@
+# Render.com setup. Both parts run in one service, so the backend API
+# stays inside the container and only the sign-in page is public.
+services:
+  - type: web
+    name: insightdeck
+    runtime: docker
+    # Free, but loaded data is lost whenever the service restarts or sleeps.
+    # To keep it, use a paid plan such as 1c-2g and uncomment the disk below.
+    plan: free
+    # disk:
+    #   name: insightdeck-data
+    #   mountPath: /app/storage
+    #   sizeGB: 1
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: "off"  # deploy.sh starts each deploy
+    envVars:
+      # Render asks for these once, when you create the Blueprint
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false

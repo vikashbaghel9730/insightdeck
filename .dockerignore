@@ -1,0 +1,12 @@
+# Secrets, user accounts and stored data must never end up inside the image.
+.env
+.env.*
+.streamlit/secrets.toml
+data/
+*.db
+
+.git/
+.venv/
+**/__pycache__/
+.pytest_cache/
+tests/

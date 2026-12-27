@@ -1,0 +1,10 @@
+# Dark theme is the default. The Settings page can switch it while the app runs.
+[theme]
+base = "dark"
+primaryColor = "#4F8CFF"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

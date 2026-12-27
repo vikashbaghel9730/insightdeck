@@ -1,0 +1,2 @@
+# Shell scripts stop working in Linux if Windows changes their line endings.
+*.sh text eol=lf

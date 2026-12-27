@@ -1,0 +1,27 @@
+/* See-through colours so the same rules work in dark and light mode */
+.block-container { padding-top: 3.5rem; }
+
+/* Sidebar edge */
+[data-testid="stSidebar"] { border-right: 1px solid rgba(79, 140, 255, .25); }
+
+/* Top bar */
+.topbar { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 12px 18px; margin-bottom: 14px;
+          border: 1px solid rgba(79, 140, 255, .3); border-radius: 10px; background: rgba(79, 140, 255, .08); }
+.topbar small { display: block; opacity: .65; font-size: .72rem; }
+.topbar b { font-size: .95rem; overflow-wrap: anywhere; }
+
+.topbar .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; }
+.dot.green { background: #0aac23; }
+.dot.yellow { background: #f2a600; }
+.dot.red { background: #dc3c3d; }
+.topbar .pro { margin-left: auto; align-self: center; padding: 3px 12px; border-radius: 99px; color: #fff;
+               background: #1b64be; font-size: .75rem; font-weight: 700; letter-spacing: .08em; }
+
+/* KPI cards */
+[data-testid="stMetric"] { background: rgba(79, 140, 255, .06); border-radius: 10px; }
+
+/* Landing page */
+.hero { padding: 7vh 0 .5rem; max-width: 46rem; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.08; letter-spacing: -.02em; margin: 0;
+           padding: 0; text-wrap: balance; }
+.hero p { font-size: 1.2rem; opacity: .75; margin: 1rem 0 0; }
